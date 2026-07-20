@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  /* ---- Color tokens, drawn from the mascot itself and the story's arc ---- */
+  --void: #0b0e0d;        /* base background -- near-black, cool undertone */
+  --void-deep: #050605;   /* deepest black, used at chapter seams */
+  --floor: #1e6f63;       /* the mascot's hoodie teal -- the brand's core color */
+  --floor-bright: #35d6b8;/* electric teal -- earned only in The Resolve chapter */
+  --bone: #f3efe8;        /* the mascot's white -- primary text on dark */
+  --dust: #8b9490;        /* quiet secondary text, captions, labels */
+  --dawn: #e9a94e;        /* warm ember -- earned only from Floor to the Moon onward */
+
+  --floor-y: 74vh; /* the signature floor-line: one constant height, every chapter */
+
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-data: var(--font-plex-mono);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-void-deep: var(--void-deep);
+  --color-floor: var(--floor);
+  --color-floor-bright: var(--floor-bright);
+  --color-bone: var(--bone);
+  --color-dust: var(--dust);
+  --color-dawn: var(--dawn);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-data: var(--font-data);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--void);
+  scrollbar-color: var(--floor) var(--void);
+}
+
+body {
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--floor);
+  color: var(--bone);
+}
+
+/* Visible keyboard focus everywhere -- quiet, but never absent */
+:focus-visible {
+  outline: 1px solid var(--floor-bright);
+  outline-offset: 4px;
+}
+
+/* The one structural signature: a thin line at a constant screen height,
+   representing the floor itself. Every full-height chapter sits on it. */
+.floor-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--floor-y);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--bone) 18%, transparent) 20%,
+    color-mix(in srgb, var(--bone) 18%, transparent) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* HODOR: freezes every animation/transition on the page, briefly */
+.hodor-frozen * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* Konami code: a brief crack + rising light, then gone */
+@keyframes konami-crack {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes konami-beam {
+  0% { transform: scaleY(0); opacity: 0; }
+  30% { transform: scaleY(1); opacity: 0.8; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+.konami-crack {
+  animation: konami-crack 2.4s ease-out forwards;
+}
+.konami-beam {
+  animation: konami-beam 2.4s ease-out forwards;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
