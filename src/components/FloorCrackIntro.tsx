@@ -32,6 +32,9 @@ export default function FloorCrackIntro() {
     }
 
     setPhase("holding");
+    if ("vibrate" in navigator) {
+      navigator.vibrate([80, 45, 120, 45, 180]);
+    }
     const t1 = setTimeout(() => setPhase("splitting"), 900);
     const t2 = setTimeout(() => setPhase("done"), 2200);
 
@@ -51,13 +54,14 @@ export default function FloorCrackIntro() {
         animate={
           phase === "holding"
             ? {
-                x: [0, -10, 9, -8, 7, -5, 4, 0],
-                y: [0, 6, -6, 5, -4, 3, -2, 0],
-                rotate: [0, -0.28, 0.24, -0.18, 0.14, 0],
+                x: [0, -18, 16, -14, 12, -9, 7, -4, 0],
+                y: [0, 10, -10, 8, -7, 5, -4, 2, 0],
+                rotate: [0, -0.55, 0.48, -0.4, 0.32, -0.2, 0],
+                scale: [1, 1.01, 0.995, 1.012, 0.998, 1],
               }
             : { x: 0, y: 0, rotate: 0 }
         }
-        transition={{ duration: 0.78, ease: "easeInOut" }}
+        transition={{ duration: 0.86, ease: "easeInOut" }}
       >
         <motion.div
           className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(30,111,99,0.18),transparent_22%),linear-gradient(90deg,#141716,#050605)]"
@@ -65,9 +69,9 @@ export default function FloorCrackIntro() {
           animate={
             phase === "splitting"
               ? { x: "-112%", y: "-3%", rotate: -2, opacity: 0 }
-              : { x: phase === "holding" ? [0, -8, 7, -5, 4, 0] : 0, y: phase === "holding" ? [0, 3, -3, 2, -2, 0] : 0, rotate: 0, opacity: 1 }
+              : { x: phase === "holding" ? [0, -18, 13, -16, 10, -7, 0] : 0, y: phase === "holding" ? [0, 8, -9, 7, -5, 3, 0] : 0, rotate: phase === "holding" ? [0, -0.7, 0.45, -0.35, 0] : 0, opacity: 1 }
           }
-          transition={{ duration: phase === "splitting" ? 1.15 : 0.72, ease: [0.6, 0, 0.9, 0.2] }}
+          transition={{ duration: phase === "splitting" ? 1.15 : 0.86, ease: [0.6, 0, 0.9, 0.2] }}
         />
         <motion.div
           className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(30,111,99,0.14),transparent_24%),linear-gradient(270deg,#111413,#050605)]"
@@ -75,15 +79,16 @@ export default function FloorCrackIntro() {
           animate={
             phase === "splitting"
               ? { x: "112%", y: "3%", rotate: 2, opacity: 0 }
-              : { x: phase === "holding" ? [0, 8, -7, 5, -4, 0] : 0, y: phase === "holding" ? [0, -3, 3, -2, 2, 0] : 0, rotate: 0, opacity: 1 }
+              : { x: phase === "holding" ? [0, 18, -13, 16, -10, 7, 0] : 0, y: phase === "holding" ? [0, -8, 9, -7, 5, -3, 0] : 0, rotate: phase === "holding" ? [0, 0.7, -0.45, 0.35, 0] : 0, opacity: 1 }
           }
-          transition={{ duration: phase === "splitting" ? 1.15 : 0.72, ease: [0.6, 0, 0.9, 0.2] }}
+          transition={{ duration: phase === "splitting" ? 1.15 : 0.86, ease: [0.6, 0, 0.9, 0.2] }}
         />
         <motion.div
-          initial={{ opacity: 0, scaleY: 0.3 }}
+          initial={{ opacity: 0, scaleY: 0.3, x: "-50%" }}
           animate={{
             opacity: phase === "holding" ? [0, 1, 0.95] : [0.95, 1, 0],
             scaleY: phase === "holding" ? [0.3, 0.88, 1] : [1, 1.08, 1.25],
+            x: phase === "holding" ? ["-50%", "calc(-50% - 10px)", "calc(-50% + 9px)", "calc(-50% - 6px)", "-50%"] : "-50%",
           }}
           transition={{ duration: phase === "holding" ? 0.75 : 0.55 }}
           className="absolute left-1/2 top-1/2 z-30 h-[120vh] w-1 -translate-x-1/2 -translate-y-1/2 bg-bone/80 shadow-[0_0_28px_rgba(53,214,184,0.9)]"
@@ -103,7 +108,10 @@ export default function FloorCrackIntro() {
             strokeWidth="0.65"
             vectorEffect="non-scaling-stroke"
             initial={{ pathLength: 0 }}
-            animate={{ pathLength: phase === "holding" ? 1 : 1 }}
+            animate={{
+              pathLength: 1,
+              x: phase === "holding" ? [0, -1.4, 1.2, -0.9, 0.7, 0] : 0,
+            }}
             transition={{ duration: 0.65, ease: "easeOut" }}
           />
           <polyline
@@ -136,12 +144,12 @@ export default function FloorCrackIntro() {
         />
 
         <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: phase === "holding" ? 1 : 0, y: phase === "holding" ? 0 : -8 }}
-          transition={{ duration: 0.35, delay: phase === "holding" ? 0.25 : 0 }}
-          className="absolute inset-x-0 top-[42%] z-40 px-6 text-center font-display text-lg text-bone sm:text-2xl"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: phase === "splitting" ? 1 : 0, y: phase === "splitting" ? 0 : 10 }}
+          transition={{ duration: 0.35 }}
+          className="absolute inset-x-0 top-[42%] z-40 px-6 text-center font-display text-lg text-bone drop-shadow-[0_0_20px_rgba(53,214,184,0.5)] sm:text-2xl"
         >
-          Don&rsquo;t fret. We&rsquo;re only holding the floor.
+          Don&rsquo;t fret, we&rsquo;re simply holding the floor.
         </motion.p>
       </motion.div>
     </AnimatePresence>
